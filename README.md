@@ -1,13 +1,162 @@
-Section 1 — Data validation
-In orders Table,
-Found 38 duplicated rows in orders table , removed it 
-In Products Table,
-Category columns had many redudencies like extra spaces and upper cases, solved it thorugh str.lower() and str.strip()
+# E-Commerce Sales Analysis
 
-Section 2 — Revenue definition
-We define revenue as ( quantity * unit_price ) - discount_amount omly for the completed orders 
+## Project Overview
 
-Section 3 — Monthly revenue analysis
-Calculated MoM and YoY revenue changes with net revenue change and percentage revenue change
-Noticed a Seasonal Pattern, Where MoM Sales are increasing for the month of October at around 9-12% and for month of november 50-55% and Particulary in december the sales are decreasing for month of December at around 15-30%
+This project focuses on analyzing e-commerce sales data to understand revenue performance, product and category contributions, customer purchasing patterns, and order return and cancellation trends.
+
+Using SQL and Python, the project explores historical sales data, identifies important business trends, and derives insights that can support better business and sales planning decisions.
+
+## Objectives
+
+- Perform data validation and cleaning to ensure data quality.
+- Define a consistent revenue calculation methodology.
+- Analyze monthly revenue trends and year-over-year performance.
+- Identify top-performing products and revenue-generating categories.
+- Evaluate category-wise return rates, cancellation rates, and average order value.
+- Create visualizations to communicate key business insights.
+
+## Tools and Technologies
+
+- **PostgreSQL:** Data querying, cleaning checks, and analytical SQL queries.
+- **Python:** Data analysis and visualization.
+- **Pandas:** Data loading and data manipulation.
+- **Matplotlib:** Creating charts and visualizing trends.
+- **Jupyter Notebook:** Python analysis and visualization workflow.
+
+## Dataset Structure
+
+The project uses four datasets:
+
+Source: https://www.datacareerschool.com/datalabs/ecommerce-sales-analysis
+
+| Dataset | Description |
+|---|---|
+| Customers | Customer information and acquisition details |
+| Orders | Order dates, statuses, payment methods, and shipping information |
+| Order Items | Products purchased, quantities, unit prices, and discounts |
+| Products | Product names, categories, prices, and costs |
+
+## Analysis and Methodology
+
+### 1. Data Validation and Cleaning
+
+Performed initial data-quality checks across the four datasets to identify inconsistencies and duplicate records.
+
+- **Orders table:** Identified and removed 38 duplicate records.
+- **Products table:** Standardized category names by converting text to lowercase using `str.lower()` and removing unnecessary leading and trailing spaces using `str.strip()`.
+
+These steps helped maintain consistency and improve the reliability of the analysis.
+
+### 2. Revenue Definition
+
+To maintain a consistent revenue calculation throughout the project, only completed orders were considered revenue-generating orders.
+
+**Net Revenue = (Quantity × Unit Price) − Discount Amount**
+
+- Completed orders were included.
+- Returned and cancelled orders were excluded.
+- Discounts were deducted from the gross item value.
+
+This definition was applied consistently across the revenue-related SQL queries.
+
+### 3. Monthly Revenue Analysis
+
+Analyzed monthly revenue trends and calculated:
+
+- Month-over-Month (MoM) revenue changes.
+- Year-over-Year (YoY) revenue changes.
+- Absolute revenue change.
+- Percentage revenue change.
+
+The analysis identified noticeable monthly revenue movements around October and November, with October showing approximately 9–12% growth and November showing approximately 50–55% growth in the observed comparisons.
+
+December's month-over-month movement was also examined to understand changes in year-end sales performance.
+
+### 4. Product and Category Analysis
+
+Evaluated product and category performance using revenue and quantity-based metrics.
+
+Key activities included:
+
+- Identifying the highest revenue-generating product categories.
+- Calculating the top 10 best-selling products based on total units sold and revenue generated.
+- Calculating each category's percentage contribution to total monthly revenue.
+- Examining how category revenue contributions changed throughout the year.
+
+**Key finding:** Furniture, Kitchen, and Decor were among the highest revenue-generating categories.
+
+### 5. Returns, Cancellations, and Average Order Value
+
+Compared product categories based on their return rates, cancellation rates, and category-level average order value.
+
+Key findings:
+
+- **Highest return rate:** Furniture, approximately 12%.
+- **Lowest return rate:** Lighting, approximately 4%.
+- **Highest cancellation rate:** Bath, approximately 4.5%.
+- **Lowest cancellation rate:** Lighting, approximately 3%.
+- **Highest category-level AOV:** Furniture, approximately $371.
+- **Lowest category-level AOV:** Bath, approximately $72.
+
+This analysis helps identify categories that generate higher revenue but may also experience greater returns or cancellations.
+
+*Note: Category-level AOV represents average net revenue per completed order containing that category.*
+
+## Visualizations
+
+Three visualizations were created using Python and Matplotlib:
+
+1. **Monthly Revenue Trend:** Displays monthly revenue movements over the analysis period.
+2. **Revenue by Category:** Compares the revenue generated by different product categories.
+3. **Returns and Cancellations by Category:** Compares return and cancellation percentages across product categories.
+
+## Key Business Insights
+
+1. Furniture, Kitchen, and Decor are major contributors to overall revenue.
+2. Furniture generates the highest category-level revenue performance but also has the highest return rate.
+3. Bath has the highest cancellation rate and the lowest category-level average order value, indicating an area that may require further investigation.
+
+## Business Recommendations
+
+1. **Improve return management:** Investigate the reasons behind the high return rate in Furniture and identify opportunities to improve product descriptions, quality checks, and customer expectations.
+2. **Improve underperforming categories:** Evaluate the Bath category's high cancellation rate and low average order value. Consider reviewing product assortment, pricing, and customer purchasing experience.
+
+## Project Structure
+
+```text
+E-Commerce-sales-analysis
+ ┣ analysis
+ ┃ ┣ 1. Sales Performance Analysis.sql
+ ┃ ┣ 2. Customer Behaviour & Retention.sql
+ ┃ ┣ 2. Revenue Defination.sql
+ ┃ ┣ 3. Monthly revenue analysis.sql
+ ┃ ┣ 4. Product and category analysis.sql
+ ┃ ┣ 5. Returns, cancellations and average order value.sql
+ ┃ ┣ create_tables.sql
+ ┃ ┣ EDA-data_cleaning.ipynb
+ ┃ ┣ ERD.pgerd
+ ┃ ┗ visualizations_notebook.ipynb
+ ┣ data
+ ┃ ┣ customers.csv
+ ┃ ┣ orders.csv
+ ┃ ┣ orders_cleaned.csv
+ ┃ ┣ order_items.csv
+ ┃ ┣ products.csv
+ ┃ ┗ products_cleaned.csv
+ ┣ visualizations
+ ┃ ┣ chart_data
+ ┃ ┃ ┣ category_returns_cancelled.csv
+ ┃ ┃ ┣ category_revenue.csv
+ ┃ ┃ ┗ monthly_revenue.csv
+ ┃ ┣ category_revenue.png
+ ┃ ┣ monthly_revenue.png
+ ┃ ┗ returned_cancelled.png
+ ┗ README.md
+```
+
+## Conclusion
+
+This project demonstrates the use of SQL and Python for practical e-commerce data analysis, from data validation and revenue calculations to business performance analysis and visualization.
+
+The findings provide insights into sales trends, category performance, and order-related issues that can help support data-driven business decisions.
 

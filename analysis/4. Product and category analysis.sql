@@ -43,4 +43,4 @@ FROM cte_monthly_category_revenue
 SELECT months,category,category_revenue,
 ROUND((category_revenue) * 100.0 / monthly_revenue,2) as Category_contribution
 FROM cte_monthly
-ORDER BY 1,4 DESC;
+ORDER BY 1,4 DESC;    
